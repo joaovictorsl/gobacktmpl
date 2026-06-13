@@ -1,0 +1,41 @@
+[env]
+_.file = ".env"
+
+[tasks.create-migration]
+description = "Create new migration"
+usage = '''
+arg "<name>" help="Migration name"
+'''
+run = "goose -dir=sql/migrations create {{ usage.name }} sql"
+
+[tasks.migrate-down]
+description = "Migrate down to version 0"
+run = "goose -dir=sql/migrations postgres {{ env.DATABASE_URL }} down-to 0"
+
+[tasks.migrate-up]
+description = "Migrate up to latest version"
+run = "goose -dir=sql/migrations postgres {{ env.DATABASE_URL }} up"
+
+[tasks.setup]
+description = "Run compose"
+run = "docker compose up --build --wait --remove-orphans"
+
+[tasks.stop]
+description = "Stop compose"
+run = "docker compose down"
+
+[tasks.full-stop]
+description = "Stop compose and clean volumes"
+run = "docker compose down -v"
+
+[tasks.start]
+description = "Run compose and air"
+depends = ["setup"]
+run = "air"
+
+[tasks.test]
+description = "Run automated tests"
+usage = '''
+arg "[pkg]" help="Target package" default="./..."
+'''
+run = "go test {{ usage.pkg }}"

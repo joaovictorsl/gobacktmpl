@@ -1,0 +1,10 @@
+.git
+Dockerfile
+.dockerignore
+.gitignore
+tmp
+.air.toml
+.env*
+docker-compose.yml
+mise.toml
+sqlc.yml

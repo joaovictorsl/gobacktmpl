@@ -1,0 +1,9 @@
+address: ":8000"
+timeouts:
+  shutdown: "30s"
+  request_read: "30s"
+  request_write: "30s"
+post_login_redirect: "/home"
+log_level: "DEBUG"
+jwt_ttl: "15m"
+refresh_token_ttl: "168h"
